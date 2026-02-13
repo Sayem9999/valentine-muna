@@ -1,0 +1,341 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Valentine Proposal</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Poppins', 'ui-sans-serif', 'system-ui', 'sans-serif']
+          },
+          boxShadow: {
+            glow: '0 10px 40px rgba(255, 77, 136, 0.3)'
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+  <style>
+    :root {
+      --rose-100: #fff5f7;
+      --rose-200: #ffdbe6;
+      --rose-400: #ff7faa;
+      --rose-600: #e2346f;
+      --rose-800: #8f1d47;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255, 176, 204, 0.45), transparent 38%),
+        radial-gradient(circle at 85% 15%, rgba(255, 125, 166, 0.35), transparent 42%),
+        radial-gradient(circle at 50% 80%, rgba(255, 216, 232, 0.5), transparent 44%),
+        linear-gradient(135deg, #fffdfd 0%, #fff3f7 40%, #ffe8f0 100%);
+      min-height: 100vh;
+      color: #4a1830;
+      overflow-x: hidden;
+    }
+
+    .glass {
+      background: rgba(255, 255, 255, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .heart {
+      width: 92px;
+      height: 92px;
+      position: relative;
+      transform: rotate(-45deg);
+      animation: pulseFloat 3.8s ease-in-out infinite;
+      border-radius: 20px;
+      background: linear-gradient(145deg, #ff7ca8, #e8326f);
+      box-shadow: 0 18px 30px rgba(226, 52, 111, 0.35);
+    }
+
+    .heart::before,
+    .heart::after {
+      content: '';
+      position: absolute;
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #ff7ca8, #e8326f);
+    }
+
+    .heart::before {
+      top: -46px;
+      left: 0;
+    }
+
+    .heart::after {
+      left: 46px;
+      top: 0;
+    }
+
+    @keyframes pulseFloat {
+      0%, 100% {
+        transform: rotate(-45deg) translateY(0) scale(1);
+      }
+      25% {
+        transform: rotate(-45deg) translateY(-8px) scale(1.03);
+      }
+      50% {
+        transform: rotate(-45deg) translateY(2px) scale(1.07);
+      }
+      75% {
+        transform: rotate(-45deg) translateY(-5px) scale(1.03);
+      }
+    }
+
+    .typing-caret::after {
+      content: '|';
+      margin-left: 2px;
+      color: var(--rose-600);
+      animation: blink 0.9s step-end infinite;
+    }
+
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+
+    .memory-track {
+      scrollbar-width: thin;
+      scrollbar-color: rgba(226, 52, 111, 0.45) rgba(255, 255, 255, 0.4);
+    }
+
+    .memory-track::-webkit-scrollbar {
+      height: 8px;
+    }
+
+    .memory-track::-webkit-scrollbar-thumb {
+      background: rgba(226, 52, 111, 0.45);
+      border-radius: 999px;
+    }
+
+    .memory-track::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.45);
+      border-radius: 999px;
+    }
+
+    .fade-up {
+      opacity: 0;
+      transform: translateY(24px);
+      animation: fadeUp 0.9s ease forwards;
+    }
+
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.2s; }
+    .delay-3 { animation-delay: 0.3s; }
+
+    @keyframes fadeUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body class="font-sans">
+  <main class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pb-16">
+    <section class="min-h-screen flex flex-col items-center justify-center text-center gap-8 relative">
+      <div class="absolute inset-0 pointer-events-none">
+        <div class="w-40 h-40 sm:w-56 sm:h-56 rounded-full bg-rose-300/40 blur-3xl absolute top-8 left-2 sm:left-16"></div>
+        <div class="w-44 h-44 sm:w-64 sm:h-64 rounded-full bg-pink-400/25 blur-3xl absolute bottom-12 right-2 sm:right-20"></div>
+      </div>
+
+      <div class="heart fade-up"></div>
+
+      <div class="glass fade-up delay-1 rounded-3xl p-6 sm:p-8 shadow-glow max-w-xl w-full">
+        <p id="typingLine1" class="typing-caret text-3xl sm:text-5xl font-extrabold tracking-tight text-rose-800 min-h-[3.2rem] sm:min-h-[4rem]"></p>
+        <p id="typingLine2" class="text-xl sm:text-2xl font-medium text-rose-700 mt-3 min-h-[2rem]"></p>
+      </div>
+
+      <a href="#proposal" class="fade-up delay-2 inline-flex items-center justify-center rounded-full bg-rose-600 text-white text-sm sm:text-base font-semibold px-6 py-3 shadow-lg shadow-rose-400/35 hover:bg-rose-700 transition-colors">
+        Scroll for the surprise
+      </a>
+    </section>
+
+    <section class="py-8 sm:py-12 fade-up delay-1">
+      <div class="mb-4 sm:mb-6">
+        <h2 class="text-2xl sm:text-3xl font-bold text-rose-800">Our Best Moments</h2>
+        <p class="text-rose-700/90 mt-1 text-sm sm:text-base">Swipe through our little memory lane.</p>
+      </div>
+
+      <div class="memory-track flex gap-4 overflow-x-auto pb-2 snap-x snap-mandatory">
+        <!-- PHOTO PLACEHOLDER 1: Replace src with your first photo link -->
+        <article class="snap-center shrink-0 w-[78%] sm:w-[44%] lg:w-[31%] glass rounded-2xl p-3">
+          <img src="https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=900&q=80" alt="Memory 1" class="w-full h-56 sm:h-64 object-cover rounded-xl" />
+          <p class="text-sm font-medium text-rose-700 mt-2">Our first adventure</p>
+        </article>
+
+        <!-- PHOTO PLACEHOLDER 2: Replace src with your second photo link -->
+        <article class="snap-center shrink-0 w-[78%] sm:w-[44%] lg:w-[31%] glass rounded-2xl p-3">
+          <img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=900&q=80" alt="Memory 2" class="w-full h-56 sm:h-64 object-cover rounded-xl" />
+          <p class="text-sm font-medium text-rose-700 mt-2">The day we laughed forever</p>
+        </article>
+
+        <!-- PHOTO PLACEHOLDER 3: Replace src with your third photo link -->
+        <article class="snap-center shrink-0 w-[78%] sm:w-[44%] lg:w-[31%] glass rounded-2xl p-3">
+          <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=900&q=80" alt="Memory 3" class="w-full h-56 sm:h-64 object-cover rounded-xl" />
+          <p class="text-sm font-medium text-rose-700 mt-2">Every moment with you</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="py-10 sm:py-14 fade-up delay-2">
+      <h2 class="text-2xl sm:text-3xl font-bold text-rose-800 mb-5 sm:mb-7">Why You</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+        <article class="glass rounded-2xl p-5 min-h-[140px]">
+          <h3 class="text-lg font-semibold text-rose-800">Your smile</h3>
+          <p class="text-sm text-rose-700 mt-2">It turns even ordinary days into my favorite days.</p>
+        </article>
+        <article class="glass rounded-2xl p-5 min-h-[140px]">
+          <h3 class="text-lg font-semibold text-rose-800">How you support me</h3>
+          <p class="text-sm text-rose-700 mt-2">You always believe in me, even before I do.</p>
+        </article>
+        <article class="glass rounded-2xl p-5 min-h-[140px] sm:col-span-2 lg:col-span-1">
+          <h3 class="text-lg font-semibold text-rose-800">Your heart</h3>
+          <p class="text-sm text-rose-700 mt-2">The way you care for everyone is pure magic.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="proposal" class="pt-8 sm:pt-12 fade-up delay-3">
+      <div class="glass rounded-3xl p-6 sm:p-10 text-center max-w-2xl mx-auto shadow-glow">
+        <p class="text-base sm:text-lg text-rose-700 mb-2">One last thing...</p>
+        <h2 class="text-3xl sm:text-5xl font-extrabold text-rose-800 leading-tight">Will you be my Valentine?</h2>
+
+        <div id="buttonZone" class="mt-8 flex items-center justify-center gap-4 min-h-[96px] relative">
+          <button id="yesBtn" class="rounded-full bg-rose-600 text-white font-semibold px-8 py-3 shadow-lg shadow-rose-400/35 hover:bg-rose-700 active:scale-95 transition">
+            Yes
+          </button>
+          <button id="noBtn" class="rounded-full bg-white/70 text-rose-700 border border-rose-200 font-semibold px-8 py-3 backdrop-blur-sm transition">
+            No
+          </button>
+        </div>
+
+        <p id="successMessage" class="hidden mt-6 text-xl sm:text-2xl font-bold text-rose-700">It's a date! 💖</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // NAME INSERTION: Replace "Her Name" below with her real name.
+    const herName = 'Muna';
+
+    const line1Text = `Hey ${herName}...`;
+    const line2Text = 'I have a question.';
+    const line1El = document.getElementById('typingLine1');
+    const line2El = document.getElementById('typingLine2');
+
+    function typeText(el, text, speed, done) {
+      let i = 0;
+      const timer = setInterval(() => {
+        el.textContent = text.slice(0, i + 1);
+        i += 1;
+        if (i === text.length) {
+          clearInterval(timer);
+          if (done) done();
+        }
+      }, speed);
+    }
+
+    typeText(line1El, line1Text, 85, () => {
+      line1El.classList.remove('typing-caret');
+      typeText(line2El, line2Text, 70);
+    });
+
+    const noBtn = document.getElementById('noBtn');
+    const yesBtn = document.getElementById('yesBtn');
+    const buttonZone = document.getElementById('buttonZone');
+    const successMessage = document.getElementById('successMessage');
+
+    let dodgeCount = 0;
+
+    function moveNoButton() {
+      const zoneRect = buttonZone.getBoundingClientRect();
+      const btnRect = noBtn.getBoundingClientRect();
+
+      const maxX = zoneRect.width - btnRect.width;
+      const maxY = zoneRect.height - btnRect.height;
+
+      const x = Math.max(0, Math.min(maxX, Math.random() * maxX));
+      const y = Math.max(0, Math.min(maxY, Math.random() * maxY));
+
+      noBtn.style.position = 'absolute';
+      noBtn.style.left = `${x}px`;
+      noBtn.style.top = `${y}px`;
+
+      dodgeCount += 1;
+      if (dodgeCount > 2) {
+        noBtn.textContent = 'Nice try';
+      }
+    }
+
+    ['mouseenter', 'pointerenter', 'touchstart'].forEach((eventName) => {
+      noBtn.addEventListener(eventName, (e) => {
+        e.preventDefault();
+        moveNoButton();
+      }, { passive: false });
+    });
+
+    noBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      moveNoButton();
+    });
+
+    yesBtn.addEventListener('click', () => {
+      const duration = 1800;
+      const animationEnd = Date.now() + duration;
+      const defaults = { startVelocity: 28, spread: 360, ticks: 70, zIndex: 2000 };
+
+      function randomInRange(min, max) {
+        return Math.random() * (max - min) + min;
+      }
+
+      const interval = setInterval(() => {
+        const timeLeft = animationEnd - Date.now();
+        if (timeLeft <= 0) {
+          clearInterval(interval);
+          return;
+        }
+
+        const particleCount = 60 * (timeLeft / duration);
+
+        confetti({
+          ...defaults,
+          particleCount,
+          origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 },
+          colors: ['#ff7faa', '#e2346f', '#ffdbe6', '#ffffff']
+        });
+
+        confetti({
+          ...defaults,
+          particleCount,
+          origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 },
+          colors: ['#ff7faa', '#e2346f', '#ffdbe6', '#ffffff']
+        });
+      }, 220);
+
+      successMessage.classList.remove('hidden');
+      yesBtn.textContent = 'Yay!';
+      noBtn.classList.add('hidden');
+    });
+  </script>
+</body>
+</html>
